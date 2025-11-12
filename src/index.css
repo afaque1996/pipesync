@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
+  color: #f8fafc;
+  background-color: #020617;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(
+      circle at top,
+      rgba(56, 189, 248, 0.15),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(14, 165, 233, 0.12),
+      transparent 35%
+    ),
+    #020617;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-white/5 bg-slate-900/70 p-6 shadow-xl backdrop-blur-md;
+  }
+
+  .card-heading {
+    @apply text-sm font-semibold uppercase tracking-wide text-slate-400;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-pipeline-primary focus:outline-none focus:ring-2 focus:ring-pipeline-primary/40;
+  }
+
+  .label-text {
+    @apply text-xs font-semibold uppercase tracking-wide text-slate-400;
+  }
+
+  .primary-btn {
+    @apply inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-pipeline-primary via-pipeline-secondary to-pipeline-accent px-4 py-2 text-sm font-semibold text-slate-950 shadow-lg shadow-pipeline-primary/30 transition hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pipeline-primary/80 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .fancy-select {
+    @apply w-full rounded-xl border border-white/20 px-3 py-2 text-sm text-slate-100 shadow-inner shadow-black/40 transition focus:border-pipeline-primary focus:outline-none focus:ring-2 focus:ring-pipeline-primary/60;
+    background-color: rgba(2, 6, 23, 0.85);
+    background-image: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.06),
+      rgba(148, 163, 184, 0.08)
+    );
+    appearance: none;
+    position: relative;
+  }
+
+  .fancy-select-wrapper {
+    position: relative;
+  }
+
+  .fancy-select-wrapper::after {
+    content: '';
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-right: 2px solid rgba(255, 255, 255, 0.6);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.6);
+    transform: translateY(-60%) rotate(45deg);
+    pointer-events: none;
+  }
+
+  .fancy-select:disabled {
+    @apply cursor-not-allowed opacity-70;
+  }
+
+  .fancy-select option {
+    background-color: #020617;
+    color: #f8fafc;
+  }
+
+  .table-pagination {
+    @apply flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4 text-sm text-slate-400;
+  }
+
+  .table-pagination button {
+    @apply rounded-full border border-white/10 bg-white/5 px-4 py-2 font-semibold text-slate-100 transition hover:-translate-y-0.5 hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-40;
+  }
+}
