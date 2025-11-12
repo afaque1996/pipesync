@@ -22,9 +22,17 @@ type Props = {
   onDelete: (id: string) => Promise<void>
   updatingId: string | null
   deletingId: string | null
-  pagination: PaginationState
+  pagination?: PaginationState
   emptyStateMessage?: string
 }
+
+const fallbackPagination = (totalItems: number): PaginationState => ({
+  currentPage: 1,
+  totalPages: 1,
+  totalItems,
+  pageSize: Math.max(totalItems, 1),
+  onPageChange: () => {},
+})
 
 const intlDate = new Intl.DateTimeFormat(undefined, {
   year: 'numeric',
@@ -43,8 +51,13 @@ export default function ApplicationTable({
   pagination,
   emptyStateMessage,
 }: Props) {
-  const { currentPage, totalPages, totalItems, pageSize, onPageChange } =
-    pagination
+  const {
+    currentPage,
+    totalPages,
+    totalItems,
+    pageSize,
+    onPageChange,
+  } = pagination ?? fallbackPagination(applications.length)
 
   const showingStart =
     totalItems === 0 ? 0 : (currentPage - 1) * pageSize + 1
@@ -133,7 +146,7 @@ export default function ApplicationTable({
                     onClick={() => void onDelete(app.id)}
                     disabled={deletingId === app.id}
                   >
-                    {deletingId === app.id ? 'Removing…' : 'Delete'}
+                    {deletingId === app.id ? 'Removing...' : 'Delete'}
                   </button>
                 </td>
               </tr>
@@ -169,7 +182,7 @@ export default function ApplicationTable({
 
       {loading && (
         <p className="text-center text-xs text-slate-400">
-          Syncing latest updates…
+          Syncing latest updates...
         </p>
       )}
     </div>

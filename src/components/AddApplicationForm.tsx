@@ -172,7 +172,7 @@ export default function AddApplicationForm({
         className="primary-btn w-full"
         disabled={submitting || !touched}
       >
-        {submitting ? 'Saving…' : 'Add Application'}
+        {submitting ? 'Saving...' : 'Add Application'}
       </button>
     </form>
   )
